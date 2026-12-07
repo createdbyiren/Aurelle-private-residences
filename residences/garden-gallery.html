@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurelle — Garden Residences</title>
+<style>
+/* Residence layout, palette, animation and responsive rules. */
+*{box-sizing:border-box}body{margin:0;background:#30251e;color:#f0e6d7;font-family:Georgia,serif}button{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid #a98d694f}button:hover,button:focus-visible{background:#b99b7333}header{text-align:center;padding:36px 5% 24px}small,.caps{font:10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#d0af81}h1{font-weight:400;font-size:clamp(38px,5vw,76px);margin:12px 0}header p{font:13px Arial,sans-serif;color:#d9c8b3}.stats{display:grid;grid-template-columns:repeat(6,1fr);max-width:1200px;margin:30px auto 0;border-block:1px solid #a98d694f}.stats div{padding:16px 5px;border-right:1px solid #a98d694f}.stats div:last-child{border:none}.stats strong{display:block;font-weight:400;font-size:26px;margin-bottom:6px}.wrap{width:90%;max-width:1600px;margin:auto}.stage{position:relative;aspect-ratio:2/1;min-height:340px;background:#211b16;overflow:hidden;border-radius:90px 90px 0 0}.stage img{width:100%;height:100%;object-fit:contain;display:block}.stage img.enter{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}.arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;padding:16px}.arrows button{pointer-events:auto;background:#241d17bb;border-radius:50%;width:45px;height:45px;font-size:23px}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:60px;gap:15px}.empty strong{font-size:32px;font-weight:400}.tools{position:absolute;bottom:18px;right:18px;display:flex;gap:8px}.tools button{background:#241d17cc;padding:10px 15px;font:11px Arial}.info{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0}.info h2{font-size:36px;font-weight:400;margin:6px 0}.info p{font:14px/1.6 Arial;color:#d9c8b3}.strip{display:flex;gap:10px;overflow:auto;padding:12px 0 24px}.strip button{flex:0 0 155px;padding:0;text-align:left;overflow:hidden;border-radius:38px 38px 0 0}.strip button.active{border-color:#d9bb8c;background:#b99b7333}.strip img,.placeholder{width:100%;height:90px;object-fit:cover;display:block}.placeholder{display:grid;place-content:center;background:#49382c;color:#b99b73;font-size:24px}.strip span{display:block;padding:12px;font-size:14px}.spec{background:#eee5d7;color:#30251e;padding:55px 5%;margin-top:25px}.spec h2{font-size:40px;font-weight:400;margin:0 0 25px}.specgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.specgrid article{border-top:1px solid #b7a48c;padding-top:15px}.specgrid h3{font-weight:400;font-size:23px}.specgrid p{font:14px/1.7 Arial}.note{font:12px/1.6 Arial;color:#6e6050;margin-top:30px}button[disabled]{opacity:.35;cursor:default}@media(max-width:700px){.stats{grid-template-columns:repeat(3,1fr)}.stage{border-radius:35px 35px 0 0;min-height:250px}.info{display:block}.specgrid{grid-template-columns:1fr}.wrap{width:94%}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Narrow screens: keep statistics legible and allow gallery controls to wrap. */
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:24px 4% 16px}.wrap{width:94%}h1{font-size:36px}button{min-height:36px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Garden Residences</h1>
+<p>A private retreat, beautifully connected to nature.</p>
+<div class="stats">
+<div><strong>245 m²</strong><small>Total area</small>
+</div>
+<div><strong>195 m²</strong><small>Interior</small>
+</div>
+<div><strong>50 m²</strong><small>Garden & terrace</small>
+</div>
+<div><strong>3</strong><small>Bedrooms</small>
+</div>
+<div><strong>4</strong><small>Bathrooms / WC</small>
+</div>
+<div><strong>2</strong><small>Parking spaces</small>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="stage" id="stage"><img id="photo" alt="">
+<div class="empty" id="empty" hidden><strong>Image unavailable</strong><span></span>
+</div>
+<div class="arrows">
+<button id="prev" aria-label="Previous room">‹</button>
+<button id="next" aria-label="Next room">›</button>
+</div>
+<div class="tools">
+<button id="play">Play gallery</button>
+<button id="full">Fullscreen ↗</button>
+</div>
+</div>
+<div class="info">
+<div><small id="count"></small>
+<h2 id="name">
+</h2>
+<p id="desc">
+</p>
+</div><small id="status"></small>
+</div>
+<div class="strip" id="strip">
+</div>
+</main>
+<section class="spec">
+<h2>Considered in every detail.</h2>
+<div class="specgrid"><article><h3>Private living</h3>
+<p>Three bedrooms, three proposed en-suite bathrooms and one guest powder room. One living room, dining area, kitchen, dressing room and laundry.</p></article><article><h3>Natural materials</h3>
+<p>Ivory and olive textiles, natural stone, warm timber cabinetry, champagne-bronze fittings and layered architectural lighting.</p></article><article><h3>Inside meets outside</h3>
+<p>Ground-floor garden access, covered terrace, proposed full-height glazing and two allocated parking spaces.</p></article>
+</div>
+</section>
+<script>
+// Gallery images, room labels, playback and navigation.
+const rooms=[{"name": "Living room", "desc": "A sculptural ivory sofa, olive accents and direct access to the garden.", "src": "../assets/media-05.jpg"}, {"name": "Entrance & foyer", "desc": "A private arrival with bespoke storage and warm architectural lighting.", "src": "../assets/media-06.jpg"}, {"name": "Dining room", "desc": "An elegant dining setting connected to the open kitchen.", "src": "../assets/media-07.jpg"}, {"name": "Kitchen", "desc": "Bespoke cabinetry, stone island and integrated appliances.", "src": "../assets/media-07.jpg"}, {"name": "Primary bedroom", "desc": "A quiet garden-facing suite with a king-size bed.", "src": "../assets/media-08.jpg"}, {"name": "Dressing room", "desc": "Illuminated bespoke wardrobes and a dedicated dressing area.", "src": "../assets/media-09.jpg"}, {"name": "Primary en-suite", "desc": "Freestanding bath, double vanity and separate rainfall shower.", "src": "../assets/media-10.jpg"}, {"name": "Bedroom 02", "desc": "A private bedroom with built-in storage and en-suite.", "src": "../assets/media-11.jpg"}, {"name": "Bedroom 02 en-suite", "desc": "Walk-in shower, vanity and WC.", "src": "../assets/media-12.jpg"}, {"name": "Bedroom 03", "desc": "A third bedroom with built-in wardrobe and en-suite.", "src": "../assets/media-13.jpg"}, {"name": "Bedroom 03 en-suite", "desc": "Walk-in shower, vanity and WC.", "src": "../assets/media-14.jpg"}, {"name": "Guest powder room", "desc": "A separate WC and stone washbasin.", "src": "../assets/media-15.jpg"}, {"name": "Laundry & utility", "desc": "Dedicated space for laundry and household storage.", "src": "../assets/media-16.jpg"}, {"name": "Garden & terrace", "desc": "50 m² of combined private outdoor space with a covered seating area.", "src": "../assets/media-04.jpg"}, {"name": "Living room — alternate concept", "desc": "An alternative view of the proposed garden-facing interior style.", "src": "../assets/media-17.jpg"}];let i=0,t=null;const $=x=>document.getElementById(x);const strip=$('strip');rooms.forEach((r,j)=>{let b=document.createElement('button');if(r.src){let im=new Image();im.src=r.src;im.alt='';b.append(im)}else{let el=document.createElement('div');el.className='placeholder';el.textContent='—';b.append(el)}let s=document.createElement('span');s.textContent=r.name;b.append(s);b.onclick=()=>{stop();show(j)};strip.append(b)});function show(j){i=(j+rooms.length)%rooms.length;let r=rooms[i];$('photo').style.visibility=r.src?'visible':'hidden';$('empty').style.display=r.src?'none':'grid';if(r.src){$('photo').src=r.src;$('photo').alt=r.name;$('photo').classList.remove('enter');void $('photo').offsetWidth;$('photo').classList.add('enter')}$('count').textContent=String(i+1).padStart(2,'0')+' / '+rooms.length;$('name').textContent=r.name;$('desc').textContent=r.desc;$('status').textContent='';[...strip.children].forEach((b,k)=>b.classList.toggle('active',k===i));strip.children[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}function stop(){clearInterval(t);t=null;$('play').textContent='Play gallery'}$('prev').onclick=()=>{stop();show(i-1)};$('next').onclick=()=>{stop();show(i+1)};$('play').onclick=()=>{if(t){stop();return}$('play').textContent='Pause gallery';t=setInterval(()=>{show(i+1)},4500)};$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('stage').requestFullscreen?.()};addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});show(0);</script>
+</body>
+</html>

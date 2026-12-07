@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurelle — Penthouses</title>
+<style>
+/* Residence layout, palette, animation and responsive rules. */
+*{box-sizing:border-box}body{margin:0;background:#30251e;color:#f0e6d7;font-family:Georgia,serif}button{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid #a98d694f}button:hover,button:focus-visible{background:#b99b7333}header{text-align:center;padding:36px 5% 24px}small,.caps{font:10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#d0af81}h1{font-weight:400;font-size:clamp(38px,5vw,76px);margin:12px 0}header p{font:13px Arial,sans-serif;color:#d9c8b3}.stats{display:grid;grid-template-columns:repeat(6,1fr);max-width:1200px;margin:30px auto 0;border-block:1px solid #a98d694f}.stats div{padding:16px 5px;border-right:1px solid #a98d694f}.stats div:last-child{border:none}.stats strong{display:block;font-weight:400;font-size:26px;margin-bottom:6px}.wrap{width:90%;max-width:1600px;margin:auto}.stage{position:relative;aspect-ratio:2/1;min-height:340px;background:#211b16;overflow:hidden;border-radius:90px 90px 0 0}.stage:fullscreen{width:100%;height:100%;border-radius:0;aspect-ratio:auto}.stage img{width:100%;height:100%;object-fit:contain;display:block}.stage:fullscreen .tools{z-index:4}.stage img.enter{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}.arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;padding:16px}.arrows button{pointer-events:auto;background:#241d17bb;border-radius:50%;width:45px;height:45px;font-size:23px}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:60px;gap:15px}.empty strong{font-size:32px;font-weight:400}.tools{position:absolute;bottom:18px;right:18px;display:flex;gap:8px}.tools button{background:#241d17cc;padding:10px 15px;font:11px Arial}.info{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0}.info h2{font-size:36px;font-weight:400;margin:6px 0}.info p{font:14px/1.6 Arial;color:#d9c8b3}.strip{display:flex;gap:10px;overflow:auto;padding:12px 0 24px}.strip button{flex:0 0 155px;padding:0;text-align:left;overflow:hidden;border-radius:38px 38px 0 0}.strip button.active{border-color:#d9bb8c;background:#b99b7333}.strip img,.placeholder{width:100%;height:90px;object-fit:cover;display:block}.placeholder{display:grid;place-content:center;background:#49382c;color:#b99b73;font-size:24px}.strip span{display:block;padding:12px;font-size:14px}.spec{background:#eee5d7;color:#30251e;padding:55px 5%;margin-top:25px}.spec h2{font-size:40px;font-weight:400;margin:0 0 25px}.specgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.specgrid article{border-top:1px solid #b7a48c;padding-top:15px}.specgrid h3{font-weight:400;font-size:23px}.specgrid p{font:14px/1.7 Arial}.note{font:12px/1.6 Arial;color:#6e6050;margin-top:30px}button[disabled]{opacity:.35;cursor:default}@media(max-width:700px){.stats{grid-template-columns:repeat(3,1fr)}.stage{border-radius:35px 35px 0 0;min-height:250px}.info{display:block}.specgrid{grid-template-columns:1fr}.wrap{width:94%}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Narrow screens: keep statistics legible and allow gallery controls to wrap. */
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:24px 4% 16px}.wrap{width:94%}h1{font-size:36px}button{min-height:36px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Penthouses</h1>
+<p>Above the ordinary. A private world of your own.</p>
+<div class="stats">
+<div><strong>680 m²</strong><small>Total area</small>
+</div>
+<div><strong>520 m²</strong><small>Interior</small>
+</div>
+<div><strong>160 m²</strong><small>Private terrace</small>
+</div>
+<div><strong>4</strong><small>Bedrooms</small>
+</div>
+<div><strong>5</strong><small>Bathrooms / WC</small>
+</div>
+<div><strong>3</strong><small>Parking spaces</small>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="stage" id="stage"><img id="photo" alt="">
+<div class="empty" id="empty" hidden><strong>Image unavailable</strong><span></span>
+</div>
+<div class="arrows">
+<button id="prev" aria-label="Previous room">‹</button>
+<button id="next" aria-label="Next room">›</button>
+</div>
+<div class="tools">
+<button id="play">Play gallery</button>
+<button id="full">Fullscreen ↗</button>
+</div>
+</div>
+<div class="info">
+<div><small id="count"></small>
+<h2 id="name">
+</h2>
+<p id="desc">
+</p>
+</div><small id="status"></small>
+</div>
+<div class="strip" id="strip">
+</div>
+</main>
+<section class="spec">
+<h2>Considered in every detail.</h2>
+<div class="specgrid"><article><h3>Private living</h3>
+<p>Four proposed bedroom suites, four en-suite bathrooms and a guest powder room. Grand reception, formal dining, designer kitchen, dressing and utility spaces.</p></article><article><h3>Natural materials</h3>
+<p>Sculptural travertine, pale natural stone, tactile ivory upholstery, bronze detailing and collectible-design lighting.</p></article><article><h3>Inside meets outside</h3>
+<p>Level 06, an expansive private terrace, proposed full-height glazing, panoramic waterfront outlook and three proposed parking spaces.</p></article>
+</div>
+</section>
+<script>
+// Gallery images, room labels, playback and navigation.
+const rooms=[{"name": "Grand living room", "desc": "A sculptural reception space with expansive glazing, layered stone finishes and waterfront views.", "src": "../assets/media-30.png"}, {"name": "Entrance & foyer", "desc": "Curved travertine walls, collectible artwork and a bespoke sculptural console.", "src": "../assets/media-31.png"}, {"name": "Formal dining room", "desc": "A generous stone dining table beneath an expressive ribbon chandelier.", "src": "../assets/media-32.png"}, {"name": "Designer kitchen", "desc": "A monolithic stone island, fluted cabinetry and integrated appliances.", "src": "../assets/media-33.png"}, {"name": "Primary bedroom", "desc": "A serene suite with upholstered furnishings, stone detailing and panoramic waterfront outlook.", "src": "../assets/media-34.png"}, {"name": "Primary en-suite", "desc": "A freestanding stone bath, rainfall shower and sculptural vanity.", "src": "../assets/media-35.png"}, {"name": "Private terrace", "desc": "An expansive outdoor entertaining concept with lounge seating and waterfront outlook. Pool and terrace geometry are illustrative.", "src": "../assets/media-29.png"}, {"name": "Dining — alternative concept", "desc": "A dark stone dining table with sculptural bronze lighting.", "src": "../assets/media-36.png"}, {"name": "Kitchen — alternative concept", "desc": "A lighter cabinetry scheme with a travertine island.", "src": "../assets/media-37.png"}, {"name": "Bedroom 02 — concept", "desc": "A sculptural upholstered headboard and private seating area; outlook to be aligned with the top floor.", "src": "../assets/media-38.png"}, {"name": "En-suite 02 — concept", "desc": "A stone bath, double vanity and glass shower; outlook to be aligned with the top floor.", "src": "../assets/media-39.png"}];let i=0,t=null;const $=x=>document.getElementById(x);const strip=$('strip');rooms.forEach((r,j)=>{let b=document.createElement('button');if(r.src){let im=new Image();im.src=r.src;im.alt='';b.append(im)}else{let el=document.createElement('div');el.className='placeholder';el.textContent='—';b.append(el)}let s=document.createElement('span');s.textContent=r.name;b.append(s);b.onclick=()=>{stop();show(j)};strip.append(b)});function show(j){i=(j+rooms.length)%rooms.length;let r=rooms[i];$('photo').style.visibility=r.src?'visible':'hidden';$('empty').style.display=r.src?'none':'grid';if(r.src){$('photo').src=r.src;$('photo').alt=r.name;$('photo').classList.remove('enter');void $('photo').offsetWidth;$('photo').classList.add('enter')}$('count').textContent=String(i+1).padStart(2,'0')+' / '+rooms.length;$('name').textContent=r.name;$('desc').textContent=r.desc;$('status').textContent='';[...strip.children].forEach((b,k)=>b.classList.toggle('active',k===i));strip.scrollTo({left:Math.max(0,strip.children[i].offsetLeft-strip.children[0].offsetLeft-strip.clientWidth/2+strip.children[i].offsetWidth/2),behavior:'smooth'})}function stop(){clearInterval(t);t=null;$('play').textContent='Play gallery'}$('prev').onclick=()=>{stop();show(i-1)};$('next').onclick=()=>{stop();show(i+1)};$('play').onclick=()=>{if(t){stop();return}$('play').textContent='Pause gallery';t=setInterval(()=>{show(i+1)},4500)};$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('stage').requestFullscreen?.()};addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});show(0);</script>
+</body>
+</html>

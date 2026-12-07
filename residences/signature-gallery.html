@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurelle — Signature Residences</title>
+<style>
+/* Residence layout, palette, animation and responsive rules. */
+*{box-sizing:border-box}body{margin:0;background:#30251e;color:#f0e6d7;font-family:Georgia,serif}button{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid #a98d694f}button:hover,button:focus-visible{background:#b99b7333}header{text-align:center;padding:36px 5% 24px}small,.caps{font:10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#d0af81}h1{font-weight:400;font-size:clamp(38px,5vw,76px);margin:12px 0}header p{font:13px Arial,sans-serif;color:#d9c8b3}.stats{display:grid;grid-template-columns:repeat(6,1fr);max-width:1200px;margin:30px auto 0;border-block:1px solid #a98d694f}.stats div{padding:16px 5px;border-right:1px solid #a98d694f}.stats div:last-child{border:none}.stats strong{display:block;font-weight:400;font-size:26px;margin-bottom:6px}.wrap{width:90%;max-width:1600px;margin:auto}.stage{position:relative;aspect-ratio:2/1;min-height:340px;background:#211b16;overflow:hidden;border-radius:90px 90px 0 0}.stage:fullscreen{width:100%;height:100%;border-radius:0;aspect-ratio:auto}.stage img{width:100%;height:100%;object-fit:contain;display:block}.stage img.enter{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}.arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;padding:16px}.arrows button{pointer-events:auto;background:#241d17bb;border-radius:50%;width:45px;height:45px;font-size:23px}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:60px;gap:15px}.empty strong{font-size:32px;font-weight:400}.tools{position:absolute;bottom:18px;right:18px;display:flex;gap:8px}.tools button{background:#241d17cc;padding:10px 15px;font:11px Arial}.info{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0}.info h2{font-size:36px;font-weight:400;margin:6px 0}.info p{font:14px/1.6 Arial;color:#d9c8b3}.strip{display:flex;gap:10px;overflow:auto;padding:12px 0 24px}.strip button{flex:0 0 155px;padding:0;text-align:left;overflow:hidden;border-radius:38px 38px 0 0}.strip button.active{border-color:#d9bb8c;background:#b99b7333}.strip img,.placeholder{width:100%;height:90px;object-fit:cover;display:block}.placeholder{display:grid;place-content:center;background:#49382c;color:#b99b73;font-size:24px}.strip span{display:block;padding:12px;font-size:14px}.spec{background:#eee5d7;color:#30251e;padding:55px 5%;margin-top:25px}.spec h2{font-size:40px;font-weight:400;margin:0 0 25px}.specgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.specgrid article{border-top:1px solid #b7a48c;padding-top:15px}.specgrid h3{font-weight:400;font-size:23px}.specgrid p{font:14px/1.7 Arial}.note{font:12px/1.6 Arial;color:#6e6050;margin-top:30px}button[disabled]{opacity:.35;cursor:default}@media(max-width:700px){.stats{grid-template-columns:repeat(3,1fr)}.stage{border-radius:35px 35px 0 0;min-height:250px}.info{display:block}.specgrid{grid-template-columns:1fr}.wrap{width:94%}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Narrow screens: keep statistics legible and allow gallery controls to wrap. */
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:24px 4% 16px}.wrap{width:94%}h1{font-size:36px}button{min-height:36px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Signature Residences</h1>
+<p>An elevated expression of contemporary luxury.</p>
+<div class="stats">
+<div><strong>400 m²</strong><small>Total area</small>
+</div>
+<div><strong>350 m²</strong><small>Interior</small>
+</div>
+<div><strong>50 m²</strong><small>Private terrace</small>
+</div>
+<div><strong>2</strong><small>Bedrooms</small>
+</div>
+<div><strong>3</strong><small>Bathrooms / WC</small>
+</div>
+<div><strong>2</strong><small>Parking spaces</small>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="stage" id="stage"><img id="photo" alt="">
+<div class="empty" id="empty" hidden><strong>Image unavailable</strong><span></span>
+</div>
+<div class="arrows">
+<button id="prev" aria-label="Previous room">‹</button>
+<button id="next" aria-label="Next room">›</button>
+</div>
+<div class="tools">
+<button id="play">Play gallery</button>
+<button id="full">Fullscreen ↗</button>
+</div>
+</div>
+<div class="info">
+<div><small id="count"></small>
+<h2 id="name">
+</h2>
+<p id="desc">
+</p>
+</div><small id="status"></small>
+</div>
+<div class="strip" id="strip">
+</div>
+</main>
+<section class="spec">
+<h2>Considered in every detail.</h2>
+<div class="specgrid"><article><h3>Private living</h3>
+<p>Two bedrooms, two proposed en-suite bathrooms and a guest powder room. Formal living room, private library lounge, dining room, designer kitchen, dressing room and utility space.</p></article><article><h3>Natural materials</h3>
+<p>Dark walnut, richly veined marble, bronze accents, taupe textiles and sculptural lighting.</p></article><article><h3>Inside meets outside</h3>
+<p>Levels 02–05, a private covered terrace, proposed full-height glazing, elevated waterfront outlook and two proposed parking spaces.</p></article>
+</div>
+</section>
+<script>
+// Gallery images, room labels, playback and navigation.
+const rooms=[{"name": "Formal living room", "desc": "Sculptural seating, dark walnut, richly veined marble and elevated waterfront views.", "src": "../assets/media-19.png"}, {"name": "Entrance & foyer", "desc": "A dramatic arrival framed by bronze, polished stone and architectural lighting.", "src": "../assets/media-20.png"}, {"name": "Private library lounge", "desc": "An intimate retreat with illuminated shelving and comfortable seating.", "src": "../assets/media-21.png"}, {"name": "Dining room", "desc": "A statement stone dining table and upholstered chairs overlooking the waterfront.", "src": "../assets/media-22.png"}, {"name": "Designer kitchen", "desc": "Dark walnut cabinetry, a sculptural marble island and integrated appliances.", "src": "../assets/media-23.png"}, {"name": "Primary bedroom", "desc": "A richly layered suite with full-height glazing and sunset views.", "src": "../assets/media-24.png"}, {"name": "Dressing room", "desc": "Illuminated wardrobes and a central dressing island.", "src": "../assets/media-25.png"}, {"name": "Primary en-suite", "desc": "Freestanding stone bathtub, rainfall shower and double vanity.", "src": "../assets/media-26.png"}, {"name": "Bedroom 02", "desc": "A refined second bedroom with tailored furnishings and elevated views.", "src": "../assets/media-27.png"}, {"name": "Guest powder room", "desc": "A sculptural marble vanity, bronze basin and ambient lighting.", "src": "../assets/media-28.png"}, {"name": "Private terrace", "desc": "A covered outdoor lounge overlooking the gardens and waterfront.", "src": "../assets/media-18.png"}];let i=0,t=null;const $=x=>document.getElementById(x);const strip=$('strip');rooms.forEach((r,j)=>{let b=document.createElement('button');if(r.src){let im=new Image();im.src=r.src;im.alt='';b.append(im)}else{let el=document.createElement('div');el.className='placeholder';el.textContent='—';b.append(el)}let s=document.createElement('span');s.textContent=r.name;b.append(s);b.onclick=()=>{stop();show(j)};strip.append(b)});function show(j){i=(j+rooms.length)%rooms.length;let r=rooms[i];$('photo').style.visibility=r.src?'visible':'hidden';$('empty').style.display=r.src?'none':'grid';if(r.src){$('photo').src=r.src;$('photo').alt=r.name;$('photo').classList.remove('enter');void $('photo').offsetWidth;$('photo').classList.add('enter')}$('count').textContent=String(i+1).padStart(2,'0')+' / '+rooms.length;$('name').textContent=r.name;$('desc').textContent=r.desc;$('status').textContent='';[...strip.children].forEach((b,k)=>b.classList.toggle('active',k===i));strip.children[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}function stop(){clearInterval(t);t=null;$('play').textContent='Play gallery'}$('prev').onclick=()=>{stop();show(i-1)};$('next').onclick=()=>{stop();show(i+1)};$('play').onclick=()=>{if(t){stop();return}$('play').textContent='Pause gallery';t=setInterval(()=>{show(i+1)},4500)};$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('stage').requestFullscreen?.()};addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});show(0);</script>
+</body>
+</html>

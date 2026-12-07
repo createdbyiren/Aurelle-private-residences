@@ -1,0 +1,2 @@
+// Header section navigation
+(()=>{for(const a of document.querySelectorAll('.nav a[href="#aurelle-saadiyat"],.nav a[href="#aurelle-private-invitation"]')){a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));});}})();

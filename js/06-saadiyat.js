@@ -1,0 +1,2 @@
+// Saadiyat scroll reveal
+(()=>{const host=document.getElementById("aurelle-saadiyat");const root=host.attachShadow({mode:"open"});root.append(document.getElementById("aurelle-saadiyat-template").content.cloneNode(true));if('IntersectionObserver' in window){host.classList.add('js');const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:0.08});root.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}})();
